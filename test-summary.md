@@ -27,7 +27,7 @@ The initial manual and automated runs found one delivery-fee defect at the LKR 1
 
 ## Verification After the Fix
 
-On 27 November 2026, all six Playwright tests passed on the fixed local build. TC-02 confirmed free delivery at LKR 1,000. TC-01 and TC-03 confirmed the delivery charges and totals at LKR 900 and LKR 1,100. The [defect report](BUG-01.md#retest) records the observed values.
+On 20 November 2026, all six Playwright tests passed on the fixed local build. TC-02 confirmed free delivery at LKR 1,000. TC-01 and TC-03 confirmed the delivery charges and totals at LKR 900 and LKR 1,100. The [defect report](BUG-01.md#retest) records the observed values.
 
 ## Release Recommendation
 
