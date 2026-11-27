@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "1fe816fa-f688-4401-8d71-3da68a4c5dc9",
+    "name": "Practice Store QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26853706"
+  },
+  "item": [
+    {
+      "name": "Get Notebook",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Notebook ID and price are correct\", () => {\r\n  const product = pm.response.json();\r\n  pm.expect(product.id).to.equal(\"notebook\");\r\n  pm.expect(product.price).to.equal(500);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:4173/api/products/notebook",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "4173",
+          "path": [
+            "api",
+            "products",
+            "notebook"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Missing Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", () => {\r\n  pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Error message is correct\", () => {\r\n  pm.expect(pm.response.json().error).to.equal(\"Product not found\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:4173/api/products/missing",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "4173",
+          "path": [
+            "api",
+            "products",
+            "missing"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Catalog has both products at the correct prices\", () => {\r\n  const products = pm.response.json();\r\n\r\n  pm.expect(products).to.be.an(\"array\").with.lengthOf(2);\r\n  pm.expect(products.find(product => product.id === \"notebook\")?.price).to.equal(500);\r\n  pm.expect(products.find(product => product.id === \"pen\")?.price).to.equal(100);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:4173/api/products",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "4173",
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reject POST on Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 405\", () => {\r\n  pm.response.to.have.status(405);\r\n});\r\n\r\npm.test(\"Allow header lists GET\", () => {\r\n  pm.expect(pm.response.headers.get(\"Allow\")).to.equal(\"GET\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:4173/api/products",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "4173",
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

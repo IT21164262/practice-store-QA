@@ -1,0 +1,19 @@
+{
+  "name": "qa-portfolio",
+  "version": "1.0.0",
+  "description": "This local training project demonstrates manual web testing, defect reporting, REST API testing and small Playwright checks. The store is simulated and uses fictional data. The case designs and scripts are starter material. Add your own cases, evidence and analysis before publishing the repository as your portfolio.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
