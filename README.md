@@ -1,4 +1,4 @@
-# Practice Store QA Portfolio
+# Practice Store QA 
 
 This local training project demonstrates manual web testing, defect reporting, REST API testing, and small Playwright checks.
 
