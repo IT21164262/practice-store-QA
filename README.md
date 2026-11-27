@@ -135,10 +135,6 @@ npx.cmd playwright test --reporter=html
 npx.cmd playwright show-report
 ```
 
-### Delivery Checks
-
-The suite covers checkout, the notebook API, cart removal, and delivery at LKR 900, LKR 1,000 and LKR 1,100. The fixed build passes all six checks. The [defect report](BUG-01.md) shows the original failure at LKR 1,000.
-
 Reference:
 [Playwright installation and first test](https://playwright.dev/docs/intro).
 [Manual test cases]: test-cases.md
